@@ -29,7 +29,10 @@ It prints a Markdown report, writes it to ``--report`` when given, and exits
 - master adds a file under ``schemas/`` or ``examples/``;
 - the licence changed;
 - another edition or errata stage appears;
-- a check could not finish.
+- an answer is too large or of another shape.
+
+It exits 2 when nothing else needs a person but a source did not answer,
+as on a 403, a 503 or a timeout.
 
 Set ``GITHUB_TOKEN`` to raise the API rate limit; it is sent to
 api.github.com alone and never on to a redirect. Usage::
@@ -46,6 +49,7 @@ import http.client
 import json
 import os
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -326,13 +330,28 @@ def check_edition() -> tuple[list[str], bool]:
 CHECKS = (("copy", check_copy), ("master", check_master), ("edition", check_edition))
 
 
+def _unanswered(err: BaseException) -> bool:
+    """Whether a source did not answer: it refused, was busy or broke off.
+
+    A file that is gone, a refused redirect and an answer of another shape say
+    something about the source, so they need a person at once.
+    """
+    if isinstance(err, urllib.error.HTTPError):
+        return err.code in (403, 408, 429) or err.code >= 500
+    if isinstance(err, urllib.error.URLError):
+        return isinstance(err.reason, OSError)
+    return isinstance(
+        err, (ConnectionError, TimeoutError, EOFError, http.client.HTTPException)
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
         "--report", type=Path, help="Also write the Markdown report to this file"
     )
     args = parser.parse_args(argv)
-    lines, attention = [], False
+    lines, attention, unanswered = [], False, False
     for label, check in CHECKS:
         try:
             found, needs = check()
@@ -348,14 +367,17 @@ def main(argv: list[str] | None = None) -> int:
             TypeError,
         ) as err:
             found = [f"- **The {label} check could not finish: {_code(err)}.**"]
-            needs = True
+            needs = not _unanswered(err)
+            unanswered = unanswered or not needs
         lines += found
         attention = attention or needs
     text = "\n".join(lines) + "\n"
     print(text, end="")
     if args.report:
         args.report.write_text(text, encoding="utf-8")
-    return 1 if attention else 0
+    if attention:
+        return 1
+    return 2 if unanswered else 0
 
 
 if __name__ == "__main__":
