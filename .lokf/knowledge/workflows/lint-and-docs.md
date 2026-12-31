@@ -15,12 +15,12 @@ sources:
     title: the link check settings
 generated:
   by: process:ktl-librarian
-  at: "2026-10-31T02:00:22Z"
+  at: "2026-12-31T13:14:19Z"
 status: draft
 ---
 
 # Lint and docs (lint-and-docs.yaml)
 
-`.github/workflows/lint-and-docs.yaml` runs on a push to `main`, on every pull request, every Monday at 06:00 UTC and by hand. Its four jobs run ShellCheck over the scripts, actionlint over the workflows, a word count that holds `CONTRIBUTING.md` to 1,000 words and `SECURITY.md` to 900, and markdownlint, lychee and codespell over the Markdown.[^lint-and-docs.yaml]
+`.github/workflows/lint-and-docs.yaml` runs on a push to `main`, on every pull request, every Monday at 06:00 UTC and by hand. Its four jobs run ShellCheck over the scripts, actionlint over the workflows, a word count that holds `CONTRIBUTING.md` to 1,000 words and `SECURITY.md` to 900, and markdownlint, lychee and codespell over the Markdown. A broken link fails the job only once a second check, a minute later, meets it too, and a raw.githubusercontent.com answer of 503 on that second check is a warning, not a failure.[^lint-and-docs.yaml]
 
 [^lint-and-docs.yaml]: .github/workflows/lint-and-docs.yaml, the header comment, the on key and the jobs

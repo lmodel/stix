@@ -22,6 +22,9 @@ generated:
   by: process:ktl-librarian
   at: "2026-10-31T11:15:06Z"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-31T13:14:19Z"
 ---
 
 # Departures from OASIS's JSON schemas

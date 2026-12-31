@@ -85,7 +85,7 @@ sources:
     title: the pointer that tells agents to read the bundle first
 generated:
   by: process:ktl-librarian
-  at: "2026-11-06T21:25:01Z"
+  at: "2026-12-31T13:14:19Z"
 status: draft
 ---
 
@@ -102,7 +102,7 @@ Each row names a path the librarian reads, what it holds, and the classes it yie
 | `upstream` | OASIS's JSON schemas and examples | Dataset, Reference |
 | `tests` | the tests, the examples, the neighbours' copies and UCO's term list | Dataset |
 | `scripts` | the upstream watch and the UCO term extractor | Playbook, Dataset |
-| `.github/workflows` | the nine workflows | Service |
+| `.github/workflows` | the eleven workflows | Service |
 | `.github` | the release tools, the issue and pull request templates and Dependabot | Playbook, Policy |
 | `website` | the knowledge website | Service |
 | `README.md` | what the schema models, its mappings and the KTL section | Explanation |
