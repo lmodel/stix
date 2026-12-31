@@ -10,8 +10,8 @@
 * **Changed**: Lint and docs now checks a failed link twice, a minute apart, and warns rather than fails on a raw.githubusercontent.com 503 on the second check.
 * **Changed**: `SECURITY.md` now names two release assets, not three; it dropped the Microsoft 365 Copilot skill zip from the count.
 * **Changed**: `.github/workflows` now holds eleven workflows, not nine: `codeql.yml` and `scorecard.yml` joined the nine the map already named.
-* **Added**: CodeQL, from `.github/workflows/codeql.yml`, a workflow the map of knowledge sources already covered by path but no concept yet named.
-* **Added**: Scorecard, from `.github/workflows/scorecard.yml`, a workflow the map of knowledge sources already covered by path but no concept yet named.
+* **Added**: CodeQL (codeql.yml), from `.github/workflows/codeql.yml`, a workflow the map of knowledge sources already covered by path but no concept yet named.
+* **Added**: Scorecard (scorecard.yml), from `.github/workflows/scorecard.yml`, a workflow the map of knowledge sources already covered by path but no concept yet named.
 
 ## 2026-11-15
 
