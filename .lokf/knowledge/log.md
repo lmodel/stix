@@ -1,5 +1,18 @@
 # Change Log
 
+## 2026-12-31
+
+* **Changed**: Knowledge Librarian now describes the daily, per-repository-weekday schedule and the six-job pipeline `.github/workflows/knowledge-librarian.yaml` runs since the KTL v0.60.0-v0.80.0 syncs, and the ktl pin it names, v0.59.0, now reads v0.80.0 from `.lokf/pyproject.toml`.
+* **Changed**: Knowledge Registrar's weekly run is at 06:17 UTC, not 06:00, since the KTL sync moved every scheduled workflow off the start of the hour.
+* **Changed**: Knowledge sync runs each day, not every Monday; the workflow's own header says a daily check lets a release reach the host within a day.
+* **Changed**: Knowledge Release now also attaches an evidence table, `evidence-<tag>-stix.tsv`, one row per `generated` record and `verified` event, which a later KTL sync added to `pack`.
+* **Changed**: Upstream watch now closes its issue once the check passes, and tolerates one unanswered week before counting it a finding, since `.github/scripts/report-issue.sh` gained both.
+* **Changed**: Lint and docs now checks a failed link twice, a minute apart, and warns rather than fails on a raw.githubusercontent.com 503 on the second check.
+* **Changed**: `SECURITY.md` now names two release assets, not three; it dropped the Microsoft 365 Copilot skill zip from the count.
+* **Changed**: `.github/workflows` now holds eleven workflows, not nine: `codeql.yml` and `scorecard.yml` joined the nine the map already named.
+* **Added**: CodeQL, from `.github/workflows/codeql.yml`, a workflow the map of knowledge sources already covered by path but no concept yet named.
+* **Added**: Scorecard, from `.github/workflows/scorecard.yml`, a workflow the map of knowledge sources already covered by path but no concept yet named.
+
 ## 2026-11-15
 
 * **Changed**: sources and text follow the move of `.github/release` to `.release`.

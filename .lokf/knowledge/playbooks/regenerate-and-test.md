@@ -18,6 +18,9 @@ generated:
   by: process:ktl-librarian
   at: "2026-11-06T21:25:01Z"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-31T13:14:19Z"
 ---
 
 # Regenerate and test

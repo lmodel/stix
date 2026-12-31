@@ -25,6 +25,9 @@ generated:
   by: process:ktl-librarian
   at: "2026-10-31T02:00:22Z"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-31T13:14:19Z"
 ---
 
 # Copy of OASIS's STIX 2.1 JSON schemas
